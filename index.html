@@ -29,7 +29,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
     <style>
         :root {
@@ -689,7 +689,19 @@
                 background-attachment: scroll;
             }
         }
-    </style>
+    
+        /* Bright World typography refresh */
+        h1, h2, h3, h4, h5, h6, .section-title, .navbar-brand {
+            font-family: 'Manrope', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+            letter-spacing: -0.025em;
+        }
+        h1, h2, h3 { font-weight: 800; }
+        body { font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; }
+        .nav-link, .btn-primary, .btn-outline {
+            font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+            letter-spacing: 0.01em;
+        }
+</style>
 <style id="bright-video-fix">
 #home.hero{position:relative;isolation:isolate;overflow:hidden;min-height:620px;height:100vh;background:#111}
 #bright-video-slideshow{position:absolute;inset:0;z-index:0;background:#111;overflow:hidden}
