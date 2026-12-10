@@ -188,12 +188,15 @@
         }
         
         .hero {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
             height: 100vh;
             min-height: 600px;
             background-color: var(--secondary-color);
             display: flex;
             align-items: center;
-            background-image: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)), url('https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1600&q=80');
+            background-image: none;
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
@@ -734,12 +737,34 @@
     
     <main id="main-content">
         <!-- Hero Section -->
-        <section id="home" class="hero" aria-label="Hero section">
-            <div class="container mx-auto px-4">
-                <div class="row">
-                    <div class="md:w-2/3 fade-in">
+        <section id="home" class="hero" aria-label="Bright World video hero">
+            <div class="container mx-auto px-4 relative z-20">
+                <div class="absolute inset-0" aria-hidden="false"><div id="bright-video-slideshow" class="absolute inset-0 z-0 w-full h-full bg-black overflow-hidden" aria-label="Bright World video slideshow">
+                        <div class="absolute inset-0 w-full h-full">
+                            <video class="bright-video-slide absolute inset-0 w-full h-full object-cover is-active" data-slide="0" src="/assets/videos/video-1.mp4" muted autoplay playsinline loop preload="auto" aria-label="Bright World video 1" style="display:block"></video>
+                            <video class="bright-video-slide absolute inset-0 w-full h-full object-cover" data-slide="1" src="/assets/videos/video-2.mp4" muted autoplay playsinline loop preload="metadata" aria-label="Bright World video 2" style="display:none"></video>
+                            <video class="bright-video-slide absolute inset-0 w-full h-full object-cover" data-slide="2" src="/assets/videos/video-3.mp4" muted autoplay playsinline loop preload="metadata" aria-label="Bright World video 3" style="display:none"></video>
+                            <video class="bright-video-slide absolute inset-0 w-full h-full object-cover" data-slide="3" src="/assets/videos/video-4.mp4" muted autoplay playsinline loop preload="metadata" aria-label="Bright World video 4" style="display:none"></video>
+                            <video class="bright-video-slide absolute inset-0 w-full h-full object-cover" data-slide="4" src="/assets/videos/video-5.mp4" muted autoplay playsinline loop preload="metadata" aria-label="Bright World video 5" style="display:none"></video>
+                            <video class="bright-video-slide absolute inset-0 w-full h-full object-cover" data-slide="5" src="/assets/videos/video-6.mp4" muted autoplay playsinline loop preload="metadata" aria-label="Bright World video 6" style="display:none"></video>
+                            <video class="bright-video-slide absolute inset-0 w-full h-full object-cover" data-slide="6" src="/assets/videos/video-7.mp4" muted autoplay playsinline loop preload="metadata" aria-label="Bright World video 7" style="display:none"></video>
+                            <button type="button" id="bright-video-sound" class="absolute bottom-16 right-5 z-20 bg-white text-black font-semibold rounded-full px-4 py-2 shadow" aria-label="Turn video sound on"> <i class="fas fa-volume-up mr-2" aria-hidden="true"></i>Turn sound on</button>
+                            <button type="button" id="bright-video-prev" class="absolute left-5 top-1/2 z-20 transform -translate-y-1/2 bg-white bg-opacity-90 text-black rounded-full w-10 h-10" aria-label="Previous video"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                            <button type="button" id="bright-video-next" class="absolute right-5 top-1/2 z-20 transform -translate-y-1/2 bg-white bg-opacity-90 text-black rounded-full w-10 h-10" aria-label="Next video"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center justify-center gap-3" aria-label="Choose a video">
+                        <button type="button" class="bright-video-dot rounded-full bg-black" data-go="0" style="width:10px;height:10px" aria-label="Show video 1" aria-pressed="true"></button>
+                        <button type="button" class="bright-video-dot rounded-full bg-gray-400" data-go="1" style="width:10px;height:10px" aria-label="Show video 2" aria-pressed="false"></button>
+                        <button type="button" class="bright-video-dot rounded-full bg-gray-400" data-go="2" style="width:10px;height:10px" aria-label="Show video 3" aria-pressed="false"></button>
+                        <button type="button" class="bright-video-dot rounded-full bg-gray-400" data-go="3" style="width:10px;height:10px" aria-label="Show video 4" aria-pressed="false"></button>
+                        <button type="button" class="bright-video-dot rounded-full bg-gray-400" data-go="4" style="width:10px;height:10px" aria-label="Show video 5" aria-pressed="false"></button>
+                        <button type="button" class="bright-video-dot rounded-full bg-gray-400" data-go="5" style="width:10px;height:10px" aria-label="Show video 6" aria-pressed="false"></button>
+                        <button type="button" class="bright-video-dot rounded-full bg-gray-400" data-go="6" style="width:10px;height:10px" aria-label="Show video 7" aria-pressed="false"></button>
+                    </div><div class="absolute inset-0 z-10 pointer-events-none" style="background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.24) 65%,rgba(0,0,0,.12));"></div></div><div class="row relative z-20">
+                    <div class="md:w-2/3 fade-in text-white">
                         <h1 class="text-5xl font-bold mb-4">Empowering Global Careers. Trusted HR Solutions.</h1>
-                        <p class="text-lg mb-8">Bright World HR Consultancies Co. is your trusted partner for recruitment, staffing, HR consulting, and visa services. We connect exceptional talent with leading organizations worldwide.</p>
+                        <p class="text-lg mb-8 text-white">Bright World HR Consultancies Co. is your trusted partner for recruitment, staffing, HR consulting, and visa services. We connect exceptional talent with leading organizations worldwide.</p>
                         <div class="flex flex-wrap gap-4">
                             <a href="#job-seekers" class="btn-primary" aria-label="Apply for jobs now">Apply Now</a>
                             <a href="#employers" class="btn-primary" aria-label="Hire talent for your company">Hire Talent</a>
@@ -1373,37 +1398,7 @@
                     </figure>
                 </div>
 
-                <div class="text-center mb-8">
-                    <h3 class="text-2xl font-bold">Bright World Moments</h3>
-                    <p class="mt-3 text-gray-600">Watch our team, client stories and company moments. Videos play silently; select a video to turn its sound on.</p>
-                </div>
-
-                <div class="max-w-4xl mx-auto">
-                    <div id="bright-video-slideshow" class="relative bg-black rounded-xl shadow-xl overflow-hidden" aria-label="Bright World video slideshow">
-                        <div class="relative w-full" style="aspect-ratio: 16 / 9;">
-                            <video class="bright-video-slide absolute inset-0 w-full h-full object-contain is-active" data-slide="0" src="/assets/videos/video-1.mp4" muted autoplay playsinline loop preload="auto" aria-label="Bright World video 1" style="display:block"></video>
-                            <video class="bright-video-slide absolute inset-0 w-full h-full object-contain" data-slide="1" src="/assets/videos/video-2.mp4" muted autoplay playsinline loop preload="metadata" aria-label="Bright World video 2" style="display:none"></video>
-                            <video class="bright-video-slide absolute inset-0 w-full h-full object-contain" data-slide="2" src="/assets/videos/video-3.mp4" muted autoplay playsinline loop preload="metadata" aria-label="Bright World video 3" style="display:none"></video>
-                            <video class="bright-video-slide absolute inset-0 w-full h-full object-contain" data-slide="3" src="/assets/videos/video-4.mp4" muted autoplay playsinline loop preload="metadata" aria-label="Bright World video 4" style="display:none"></video>
-                            <video class="bright-video-slide absolute inset-0 w-full h-full object-contain" data-slide="4" src="/assets/videos/video-5.mp4" muted autoplay playsinline loop preload="metadata" aria-label="Bright World video 5" style="display:none"></video>
-                            <video class="bright-video-slide absolute inset-0 w-full h-full object-contain" data-slide="5" src="/assets/videos/video-6.mp4" muted autoplay playsinline loop preload="metadata" aria-label="Bright World video 6" style="display:none"></video>
-                            <video class="bright-video-slide absolute inset-0 w-full h-full object-contain" data-slide="6" src="/assets/videos/video-7.mp4" muted autoplay playsinline loop preload="metadata" aria-label="Bright World video 7" style="display:none"></video>
-                            <button type="button" id="bright-video-sound" class="absolute bottom-4 right-4 bg-white text-black font-semibold rounded-full px-4 py-2 shadow" aria-label="Turn video sound on"> <i class="fas fa-volume-up mr-2" aria-hidden="true"></i>Turn sound on</button>
-                            <button type="button" id="bright-video-prev" class="absolute left-3 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-90 text-black rounded-full w-10 h-10" aria-label="Previous video"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
-                            <button type="button" id="bright-video-next" class="absolute right-3 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-90 text-black rounded-full w-10 h-10" aria-label="Next video"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
-                        </div>
-                    </div>
-                    <div class="flex items-center justify-center gap-3 mt-4" aria-label="Choose a video">
-                        <button type="button" class="bright-video-dot rounded-full bg-black" data-go="0" style="width:10px;height:10px" aria-label="Show video 1" aria-pressed="true"></button>
-                        <button type="button" class="bright-video-dot rounded-full bg-gray-400" data-go="1" style="width:10px;height:10px" aria-label="Show video 2" aria-pressed="false"></button>
-                        <button type="button" class="bright-video-dot rounded-full bg-gray-400" data-go="2" style="width:10px;height:10px" aria-label="Show video 3" aria-pressed="false"></button>
-                        <button type="button" class="bright-video-dot rounded-full bg-gray-400" data-go="3" style="width:10px;height:10px" aria-label="Show video 4" aria-pressed="false"></button>
-                        <button type="button" class="bright-video-dot rounded-full bg-gray-400" data-go="4" style="width:10px;height:10px" aria-label="Show video 5" aria-pressed="false"></button>
-                        <button type="button" class="bright-video-dot rounded-full bg-gray-400" data-go="5" style="width:10px;height:10px" aria-label="Show video 6" aria-pressed="false"></button>
-                        <button type="button" class="bright-video-dot rounded-full bg-gray-400" data-go="6" style="width:10px;height:10px" aria-label="Show video 7" aria-pressed="false"></button>
-                    </div>
-                    <p class="text-center text-sm text-gray-500 mt-3">7 videos · Slideshow advances automatically</p>
-                </div>
+                
             </div>
         </section>
 
