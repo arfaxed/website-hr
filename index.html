@@ -690,6 +690,23 @@
             }
         }
     </style>
+<style id="bright-video-fix">
+#home.hero{position:relative;isolation:isolate;overflow:hidden;min-height:620px;height:100vh;background:#111}
+#bright-video-slideshow{position:absolute;inset:0;z-index:0;background:#111;overflow:hidden}
+#bright-video-slideshow .bright-video-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#111;display:none}
+#bright-video-slideshow .bright-video-slide.active{display:block}
+#bright-video-slideshow .bright-video-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.58),rgba(0,0,0,.18));pointer-events:none;z-index:2}
+#bright-video-slideshow .bright-video-controls{position:absolute;inset:0;z-index:5;pointer-events:none}
+#bright-video-slideshow .bright-video-controls button{pointer-events:auto;cursor:pointer;border:0}
+#bright-video-prev,#bright-video-next{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);color:#111;font-size:30px;line-height:1}
+#bright-video-prev{left:18px}#bright-video-next{right:18px}
+#bright-video-sound{position:absolute;right:22px;bottom:64px;padding:11px 17px;border-radius:999px;background:#fff;color:#111;font-weight:700;box-shadow:0 4px 18px #0004}
+#bright-video-slideshow .bright-video-dots{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:10px;pointer-events:auto}
+#bright-video-slideshow .bright-video-dot{width:11px;height:11px;padding:0;border-radius:50%;background:#ffffff99;border:1px solid #fff}
+#bright-video-slideshow .bright-video-dot.active{background:#fff;transform:scale(1.25)}
+#home.hero>.container{position:relative;z-index:10}
+@media(max-width:640px){#home.hero{min-height:620px;height:85vh}#bright-video-sound{right:14px;bottom:58px}#bright-video-prev{left:8px}#bright-video-next{right:8px}#home.hero h1{font-size:2.25rem}}
+</style>
 </head>
 <body>
     <!-- Skip to main content for accessibility -->
@@ -738,33 +755,28 @@
     <main id="main-content">
         <!-- Hero Section -->
         <section id="home" class="hero" aria-label="Bright World video hero">
-            <div class="container mx-auto px-4 relative z-20">
-                <div class="absolute inset-0" aria-hidden="false"><div id="bright-video-slideshow" class="absolute inset-0 z-0 w-full h-full bg-black overflow-hidden" aria-label="Bright World video slideshow">
-                        <div class="absolute inset-0 w-full h-full">
-                            <video class="bright-video-slide absolute inset-0 w-full h-full object-cover is-active" data-slide="0" src="/assets/videos/%23BrightworldConsultancy_%232VisaApproved_%23BackToBackSuccess_%40Brightworld_group_of_company_.mp4" muted autoplay playsinline loop preload="auto" aria-label="Bright World video 1" style="display:block"></video>
-                            <video class="bright-video-slide absolute inset-0 w-full h-full object-cover" data-slide="1" src="/assets/videos/15_VISA_APPROVALS!_BACK_TO_BACK_SUCCESS%F0%9F%8E%89_%F0%9F%8C%8D_Visit_Our_Dubai_Branch___Malaysia_Branch_Your_dreams_are_our_mission._We_are_committed_to_providing_you_w.mp4" muted autoplay playsinline loop preload="metadata" aria-label="Bright World video 2" style="display:none"></video>
-                            <video class="bright-video-slide absolute inset-0 w-full h-full object-cover" data-slide="2" src="/assets/videos/_F0_9F_94_A5%2BBACK%2BTO%2BBACK%2BSUCCESS_F0_9F_94_A5%2B_E0_A8_B5_E0_A9_80_E0_A8_9C_E0_A8_BC_E0_A9_87%2B_E0_A8_B9_E0_A9_80%2B_E0_A8_B5_E0_A9_80_E0_A8_9C_E0_A8_BC_E0_A9_87%2B_E0_A8_86%2B_E0_A8_B0_E0_A8_B9_E0_A9_87%2B_E0_A8_A8_E0_A9_87%2BBrightworld%2BCons.mp4" muted autoplay playsinline loop preload="metadata" aria-label="Bright World video 3" style="display:none"></video>
-                            <video class="bright-video-slide absolute inset-0 w-full h-full object-cover" data-slide="3" src="/assets/videos/%E0%A8%B5%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A9%82_%E0%A8%9C%E0%A9%80_%E0%A8%A6%E0%A9%80_%E0%A8%95%E0%A8%BF%E0%A8%B0%E0%A8%AA%E0%A8%BE_%E0%A8%A8%E0%A8%BE%E0%A8%B2_%E0%A8%B5%E0%A9%80%E0%A8%9C%E0%A8%BC%E0%A9%87_%E0%A8%B9%E0%A9%80_%E0%A8%B5%E0%A9%80%E0%A8%9C%E0%A8%BC%E0%A9%87_%E0%A8%86_%E0%A8%B0%E0%A8%B9%E0%A9%87_%E0%A8%A8%E0%A9%87%F0%9F%99%8F%E2%9D%A4%EF%B8%8F_Back-to-Back_Visa_Success_Stories_with_Brightworld_Consultancy%40Brightworld_group_of_company_%40Mr.mp4" muted autoplay playsinline loop preload="metadata" aria-label="Bright World video 4" style="display:none"></video>
-                            <video class="bright-video-slide absolute inset-0 w-full h-full object-cover" data-slide="4" src="/assets/videos/%F0%9F%8E%81_One_More_New_Year_Gift.Visa_Approved%E2%9C%88%EF%B8%8F_Another_happy_client%2C_another_successful_journey!_%E2%9D%A4%EF%B8%8F_Thank_you_for_trusting_Brightworld_Consultancy._%23NewYea.mp4" muted autoplay playsinline loop preload="metadata" aria-label="Bright World video 5" style="display:none"></video>
-                            <video class="bright-video-slide absolute inset-0 w-full h-full object-cover" data-slide="5" src="/assets/videos/%F0%9F%98%8D_Another_Happy_Client_Your_trust_is_our_biggest_achievement!_Another_satisfied_client_sharing_a_wonderful_review_after_receiving_our_professional_vi.mp4" muted autoplay playsinline loop preload="metadata" aria-label="Bright World video 6" style="display:none"></video>                            <video class="bright-video-slide absolute inset-0 w-full h-full object-cover" data-slide="1" src="/assets/videos/video-2.mp4" muted autoplay playsinline loop preload="metadata" aria-label="Bright World video 2" style="display:none"></video>
-                            <video class="bright-video-slide absolute inset-0 w-full h-full object-cover" data-slide="2" src="/assets/videos/video-3.mp4" muted autoplay playsinline loop preload="metadata" aria-label="Bright World video 3" style="display:none"></video>
-                            <video class="bright-video-slide absolute inset-0 w-full h-full object-cover" data-slide="3" src="/assets/videos/video-4.mp4" muted autoplay playsinline loop preload="metadata" aria-label="Bright World video 4" style="display:none"></video>
-                            <video class="bright-video-slide absolute inset-0 w-full h-full object-cover" data-slide="4" src="/assets/videos/video-5.mp4" muted autoplay playsinline loop preload="metadata" aria-label="Bright World video 5" style="display:none"></video>
-                            <video class="bright-video-slide absolute inset-0 w-full h-full object-cover" data-slide="5" src="/assets/videos/video-6.mp4" muted autoplay playsinline loop preload="metadata" aria-label="Bright World video 6" style="display:none"></video>
-                            <video class="bright-video-slide absolute inset-0 w-full h-full object-cover" data-slide="6" src="/assets/videos/video-7.mp4" muted autoplay playsinline loop preload="metadata" aria-label="Bright World video 7" style="display:none"></video>
-                            <button type="button" id="bright-video-sound" class="absolute bottom-16 right-5 z-20 bg-white text-black font-semibold rounded-full px-4 py-2 shadow" aria-label="Turn video sound on"> <i class="fas fa-volume-up mr-2" aria-hidden="true"></i>Turn sound on</button>
-                            <button type="button" id="bright-video-prev" class="absolute left-5 top-1/2 z-20 transform -translate-y-1/2 bg-white bg-opacity-90 text-black rounded-full w-10 h-10" aria-label="Previous video"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
-                            <button type="button" id="bright-video-next" class="absolute right-5 top-1/2 z-20 transform -translate-y-1/2 bg-white bg-opacity-90 text-black rounded-full w-10 h-10" aria-label="Next video"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
-                        </div>
-                    </div>
-                    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center justify-center gap-3" aria-label="Choose a video">
-                        <button type="button" class="bright-video-dot rounded-full bg-black" data-go="0" style="width:10px;height:10px" aria-label="Show video 1" aria-pressed="true"></button>
-                        <button type="button" class="bright-video-dot rounded-full bg-gray-400" data-go="1" style="width:10px;height:10px" aria-label="Show video 2" aria-pressed="false"></button>
-                        <button type="button" class="bright-video-dot rounded-full bg-gray-400" data-go="2" style="width:10px;height:10px" aria-label="Show video 3" aria-pressed="false"></button>
-                        <button type="button" class="bright-video-dot rounded-full bg-gray-400" data-go="3" style="width:10px;height:10px" aria-label="Show video 4" aria-pressed="false"></button>
-                        <button type="button" class="bright-video-dot rounded-full bg-gray-400" data-go="4" style="width:10px;height:10px" aria-label="Show video 5" aria-pressed="false"></button>
-                        <button type="button" class="bright-video-dot rounded-full bg-gray-400" data-go="5" style="width:10px;height:10px" aria-label="Show video 6" aria-pressed="false"></button>
-                    </div><div class="absolute inset-0 z-10 pointer-events-none" style="background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.24) 65%,rgba(0,0,0,.12));"></div></div><div class="row relative z-20">
+            <div id="bright-video-slideshow" aria-label="Bright World video slideshow">
+                <video class="bright-video-slide" data-slide="0" src="/assets/videos/%23BrightworldConsultancy_%232VisaApproved_%23BackToBackSuccess_%40Brightworld_group_of_company_.mp4" muted playsinline loop preload="auto" aria-label="Bright World video 1"></video>
+                    <video class="bright-video-slide" data-slide="1" src="/assets/videos/15_VISA_APPROVALS!_BACK_TO_BACK_SUCCESS%F0%9F%8E%89_%F0%9F%8C%8D_Visit_Our_Dubai_Branch___Malaysia_Branch_Your_dreams_are_our_mission._We_are_committed_to_providing_you_w.mp4" muted playsinline loop preload="metadata" aria-label="Bright World video 2"></video>
+                    <video class="bright-video-slide" data-slide="2" src="/assets/videos/_F0_9F_94_A5%2BBACK%2BTO%2BBACK%2BSUCCESS_F0_9F_94_A5%2B_E0_A8_B5_E0_A9_80_E0_A8_9C_E0_A8_BC_E0_A9_87%2B_E0_A8_B9_E0_A9_80%2B_E0_A8_B5_E0_A9_80_E0_A8_9C_E0_A8_BC_E0_A9_87%2B_E0_A8_86%2B_E0_A8_B0_E0_A8_B9_E0_A9_87%2B_E0_A8_A8_E0_A9_87%2BBrightworld%2BCons.mp4" muted playsinline loop preload="metadata" aria-label="Bright World video 3"></video>
+                    <video class="bright-video-slide" data-slide="3" src="/assets/videos/%E0%A8%B5%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A9%82_%E0%A8%9C%E0%A9%80_%E0%A8%A6%E0%A9%80_%E0%A8%95%E0%A8%BF%E0%A8%B0%E0%A8%AA%E0%A8%BE_%E0%A8%A8%E0%A8%BE%E0%A8%B2_%E0%A8%B5%E0%A9%80%E0%A8%9C%E0%A8%BC%E0%A9%87_%E0%A8%B9%E0%A9%80_%E0%A8%B5%E0%A9%80%E0%A8%9C%E0%A8%BC%E0%A9%87_%E0%A8%86_%E0%A8%B0%E0%A8%B9%E0%A9%87_%E0%A8%A8%E0%A9%87%F0%9F%99%8F%E2%9D%A4%EF%B8%8F_Back-to-Back_Visa_Success_Stories_with_Brightworld_Consultancy%40Brightworld_group_of_company_%40Mr.mp4" muted playsinline loop preload="metadata" aria-label="Bright World video 4"></video>
+                    <video class="bright-video-slide" data-slide="4" src="/assets/videos/%F0%9F%8E%81_One_More_New_Year_Gift.Visa_Approved%E2%9C%88%EF%B8%8F_Another_happy_client%2C_another_successful_journey!_%E2%9D%A4%EF%B8%8F_Thank_you_for_trusting_Brightworld_Consultancy._%23NewYea.mp4" muted playsinline loop preload="metadata" aria-label="Bright World video 5"></video>
+                    <video class="bright-video-slide" data-slide="5" src="/assets/videos/%F0%9F%98%8D_Another_Happy_Client_Your_trust_is_our_biggest_achievement!_Another_satisfied_client_sharing_a_wonderful_review_after_receiving_our_professional_vi.mp4" muted playsinline loop preload="metadata" aria-label="Bright World video 6"></video>
+                <div class="bright-video-shade"></div>
+                <div class="bright-video-controls">
+                    <button type="button" id="bright-video-prev" aria-label="Previous video">‹</button>
+                    <button type="button" id="bright-video-next" aria-label="Next video">›</button>
+                    <button type="button" id="bright-video-sound" aria-label="Unmute video" aria-pressed="false">🔇 Sound off</button>
+                    <div class="bright-video-dots"><button type="button" class="bright-video-dot active" data-go="0" aria-label="Show video 1" aria-pressed="true"></button>
+                <button type="button" class="bright-video-dot" data-go="1" aria-label="Show video 2" aria-pressed="false"></button>
+                <button type="button" class="bright-video-dot" data-go="2" aria-label="Show video 3" aria-pressed="false"></button>
+                <button type="button" class="bright-video-dot" data-go="3" aria-label="Show video 4" aria-pressed="false"></button>
+                <button type="button" class="bright-video-dot" data-go="4" aria-label="Show video 5" aria-pressed="false"></button>
+                <button type="button" class="bright-video-dot" data-go="5" aria-label="Show video 6" aria-pressed="false"></button></div>
+                </div>
+            </div>
+            <div class="container mx-auto px-4 relative z-30">
+                <div class="row">
                     <div class="md:w-2/3 fade-in text-white">
                         <h1 class="text-5xl font-bold mb-4">Empowering Global Careers. Trusted HR Solutions.</h1>
                         <p class="text-lg mb-8 text-white">Bright World HR Consultancies Co. is your trusted partner for recruitment, staffing, HR consulting, and visa services. We connect exceptional talent with leading organizations worldwide.</p>
@@ -776,9 +788,7 @@
                     </div>
                 </div>
             </div>
-        </section>
-        
-        <!-- Services Highlights -->
+        </section><!-- Services Highlights -->
         <section class="section bg-white" aria-label="Our services overview">
             <div class="container mx-auto px-4">
                 <div class="text-center mb-16">
@@ -2132,64 +2142,61 @@
         const root = document.getElementById('bright-video-slideshow');
         if (!root) return;
         const slides = Array.from(root.querySelectorAll('.bright-video-slide'));
-        const dots = Array.from(document.querySelectorAll('.bright-video-dot'));
+        const dots = Array.from(root.querySelectorAll('.bright-video-dot'));
         const soundButton = document.getElementById('bright-video-sound');
+        const prev = document.getElementById('bright-video-prev');
+        const next = document.getElementById('bright-video-next');
+        if (!slides.length || !soundButton || !prev || !next) return;
         let current = 0;
+        let isMuted = true;
         let timer;
-
+        function updateSoundButton() {
+            soundButton.textContent = isMuted ? '🔇 Sound off' : '🔊 Sound on';
+            soundButton.setAttribute('aria-label', isMuted ? 'Unmute video' : 'Mute video');
+            soundButton.setAttribute('aria-pressed', String(!isMuted));
+        }
         function showSlide(index) {
             current = (index + slides.length) % slides.length;
             slides.forEach((video, i) => {
-                video.style.display = i === current ? 'block' : 'none';
-                video.classList.toggle('is-active', i === current);
-                if (i !== current) {
+                const active = i === current;
+                video.classList.toggle('active', active);
+                video.style.display = active ? 'block' : 'none';
+                if (active) {
+                    video.muted = isMuted;
+                    const playPromise = video.play();
+                    if (playPromise) playPromise.catch(() => {});
+                } else {
                     video.pause();
                     video.muted = true;
-                    video.controls = false;
-                } else {
-                    video.muted = true;
-                    video.controls = false;
-                    const playAttempt = video.play();
-                    if (playAttempt && playAttempt.catch) playAttempt.catch(() => {});
                 }
             });
             dots.forEach((dot, i) => {
-                dot.classList.toggle('bg-black', i === current);
-                dot.classList.toggle('bg-gray-400', i !== current);
-                dot.setAttribute('aria-pressed', i === current ? 'true' : 'false');
+                dot.classList.toggle('active', i === current);
+                dot.setAttribute('aria-pressed', String(i === current));
             });
-            soundButton.innerHTML = '<i class="fas fa-volume-up mr-2" aria-hidden="true"></i>Turn sound on';
-            soundButton.setAttribute('aria-label', 'Turn video sound on');
+            updateSoundButton();
         }
-
         function restartTimer() {
             clearInterval(timer);
             timer = setInterval(() => showSlide(current + 1), 8000);
         }
-
-        slides.forEach(video => {
+        soundButton.addEventListener('click', () => {
+            isMuted = !isMuted;
+            slides[current].muted = isMuted;
+            updateSoundButton();
+            if (!isMuted) slides[current].play().catch(() => {});
+        });
+        slides.forEach((video, i) => {
             video.addEventListener('click', () => {
-                video.muted = false;
-                video.controls = true;
-                video.play().catch(() => {});
-                soundButton.innerHTML = '<i class="fas fa-volume-mute mr-2" aria-hidden="true"></i>Mute video';
-                soundButton.setAttribute('aria-label', 'Mute video');
+                if (i !== current) showSlide(i);
+                isMuted = !isMuted;
+                slides[current].muted = isMuted;
+                updateSoundButton();
+                if (!isMuted) slides[current].play().catch(() => {});
             });
         });
-
-        soundButton.addEventListener('click', () => {
-            const video = slides[current];
-            video.muted = !video.muted;
-            video.controls = true;
-            if (!video.muted) video.play().catch(() => {});
-            soundButton.innerHTML = video.muted
-                ? '<i class="fas fa-volume-up mr-2" aria-hidden="true"></i>Turn sound on'
-                : '<i class="fas fa-volume-mute mr-2" aria-hidden="true"></i>Mute video';
-            soundButton.setAttribute('aria-label', video.muted ? 'Turn video sound on' : 'Mute video');
-        });
-
-        document.getElementById('bright-video-prev').addEventListener('click', () => { showSlide(current - 1); restartTimer(); });
-        document.getElementById('bright-video-next').addEventListener('click', () => { showSlide(current + 1); restartTimer(); });
+        prev.addEventListener('click', () => { showSlide(current - 1); restartTimer(); });
+        next.addEventListener('click', () => { showSlide(current + 1); restartTimer(); });
         dots.forEach(dot => dot.addEventListener('click', () => { showSlide(Number(dot.dataset.go)); restartTimer(); }));
         showSlide(0);
         restartTimer();
