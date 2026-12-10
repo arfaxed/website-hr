@@ -2196,5 +2196,63 @@
     })();
     </script>
 
+
+    <style>
+      #bright-contact-popup{position:fixed;right:22px;bottom:22px;z-index:99999;width:min(370px,calc(100vw - 28px));background:#fff;color:#171717;border:1px solid #e8e2d5;border-radius:18px;box-shadow:0 18px 55px rgba(0,0,0,.22);padding:20px;display:none;font-family:inherit}
+      #bright-contact-popup.is-visible{display:block;animation:brightPopupIn .28s ease-out}
+      #bright-contact-popup .bright-popup-close{position:absolute;right:12px;top:10px;border:0;background:#f2f2f2;border-radius:50%;width:30px;height:30px;font-size:19px;line-height:1;cursor:pointer}
+      #bright-contact-popup .bright-popup-link{color:#171717;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+      #bright-contact-popup .bright-popup-social{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#f3f0e8;color:#171717;margin-right:8px;font-size:17px}
+      @keyframes brightPopupIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+      @media(max-width:480px){#bright-contact-popup{right:14px;bottom:14px}}
+      @media(prefers-reduced-motion:reduce){#bright-contact-popup.is-visible{animation:none}}
+    </style>
+    <aside id="bright-contact-popup" role="region" aria-label="Bright World contact details" aria-live="polite">
+      <button type="button" class="bright-popup-close" id="bright-popup-close" aria-label="Close contact popup">&times;</button>
+      <p style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9b7927;font-weight:700;margin:0 34px 7px 0">Bright World HR Consultancies</p>
+      <h3 style="font-size:21px;line-height:1.2;font-weight:800;margin:0 28px 12px 0">How can we help you?</h3>
+      <p style="font-size:13px;color:#555;margin:0 0 12px">Recruitment, visa services and HR support in Dubai.</p>
+      <div style="display:grid;gap:7px;font-size:13px;margin-bottom:13px">
+        <a class="bright-popup-link" href="tel:+971581524558"> <i class="fas fa-phone" aria-hidden="true"></i> 058 152 4558</a>
+        <a class="bright-popup-link" href="tel:+97145534985"><i class="fas fa-phone" aria-hidden="true"></i> 04 553 4985</a>
+        <a class="bright-popup-link" href="mailto:info@brightworldservices.com"><i class="fas fa-envelope" aria-hidden="true"></i> info@brightworldservices.com</a>
+      </div>
+      <p style="font-size:12px;color:#666;margin:0 0 13px"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> 315, Dar Al Wuheida Building, Doha Street, Dubai, UAE</p>
+      <div style="border-top:1px solid #eee;padding-top:12px;display:flex;align-items:center;justify-content:space-between">
+        <span style="font-size:12px;font-weight:700">Follow our updates</span>
+        <span>
+          <a class="bright-popup-social" href="https://www.facebook.com/brightworldservices29" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+          <a class="bright-popup-social" href="https://www.tiktok.com/@brightworldservice" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok" aria-hidden="true"></i></a>
+        </span>
+      </div>
+    </aside>
+    <script>
+    (function(){
+      const popup=document.getElementById('bright-contact-popup');
+      const close=document.getElementById('bright-popup-close');
+      if(!popup||!close)return;
+      let visibleTimer=null;
+      let shown=0;
+      const maxDuration=5*60*1000;
+      const started=Date.now();
+      const interval=30*1000;
+      function showPopup(){
+        if(Date.now()-started>=maxDuration||shown>=10)return;
+        shown++;
+        popup.classList.add('is-visible');
+        clearTimeout(visibleTimer);
+        visibleTimer=setTimeout(()=>popup.classList.remove('is-visible'),12000);
+      }
+      close.addEventListener('click',()=>{
+        popup.classList.remove('is-visible');
+        clearTimeout(visibleTimer);
+      });
+      const scheduler=setInterval(()=>{
+        if(Date.now()-started>=maxDuration||shown>=10){clearInterval(scheduler);return;}
+        showPopup();
+      },interval);
+    })();
+    </script>
+
 </body>
 </html>
