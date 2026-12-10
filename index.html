@@ -1374,28 +1374,35 @@
                 </div>
 
                 <div class="text-center mb-8">
-                    <h3 class="text-2xl font-bold">Career insights & working in Dubai</h3>
-                    <p class="mt-3 text-gray-600">Helpful perspectives from independent career and workplace creators. These videos are not produced or endorsed by Bright World HR Consultancies.</p>
+                    <h3 class="text-2xl font-bold">Bright World Moments</h3>
+                    <p class="mt-3 text-gray-600">Watch our team, client stories and company moments. Videos play silently; select a video to turn its sound on.</p>
                 </div>
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+
+                <div class="max-w-4xl mx-auto">
+                    <div id="bright-video-slideshow" class="relative bg-black rounded-xl shadow-xl overflow-hidden" aria-label="Bright World video slideshow">
                         <div class="relative w-full" style="aspect-ratio: 16 / 9;">
-                            <iframe class="absolute inset-0 w-full h-full" src="https://www.youtube-nocookie.com/embed/GJ2s65lr9nA" title="A senior Dubai recruiter explains how hiring works" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                        </div>
-                        <div class="p-5">
-                            <h4 class="font-bold text-lg">How recruitment works in Dubai</h4>
-                            <p class="mt-2 text-gray-600">An independent recruiter shares insights on hiring, CV shortlisting and job searches in the UAE.</p>
+                            <video class="bright-video-slide absolute inset-0 w-full h-full object-contain is-active" data-slide="0" src="/assets/videos/video-1.mp4" muted autoplay playsinline loop preload="auto" aria-label="Bright World video 1" style="display:block"></video>
+                            <video class="bright-video-slide absolute inset-0 w-full h-full object-contain" data-slide="1" src="/assets/videos/video-2.mp4" muted autoplay playsinline loop preload="metadata" aria-label="Bright World video 2" style="display:none"></video>
+                            <video class="bright-video-slide absolute inset-0 w-full h-full object-contain" data-slide="2" src="/assets/videos/video-3.mp4" muted autoplay playsinline loop preload="metadata" aria-label="Bright World video 3" style="display:none"></video>
+                            <video class="bright-video-slide absolute inset-0 w-full h-full object-contain" data-slide="3" src="/assets/videos/video-4.mp4" muted autoplay playsinline loop preload="metadata" aria-label="Bright World video 4" style="display:none"></video>
+                            <video class="bright-video-slide absolute inset-0 w-full h-full object-contain" data-slide="4" src="/assets/videos/video-5.mp4" muted autoplay playsinline loop preload="metadata" aria-label="Bright World video 5" style="display:none"></video>
+                            <video class="bright-video-slide absolute inset-0 w-full h-full object-contain" data-slide="5" src="/assets/videos/video-6.mp4" muted autoplay playsinline loop preload="metadata" aria-label="Bright World video 6" style="display:none"></video>
+                            <video class="bright-video-slide absolute inset-0 w-full h-full object-contain" data-slide="6" src="/assets/videos/video-7.mp4" muted autoplay playsinline loop preload="metadata" aria-label="Bright World video 7" style="display:none"></video>
+                            <button type="button" id="bright-video-sound" class="absolute bottom-4 right-4 bg-white text-black font-semibold rounded-full px-4 py-2 shadow" aria-label="Turn video sound on"> <i class="fas fa-volume-up mr-2" aria-hidden="true"></i>Turn sound on</button>
+                            <button type="button" id="bright-video-prev" class="absolute left-3 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-90 text-black rounded-full w-10 h-10" aria-label="Previous video"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                            <button type="button" id="bright-video-next" class="absolute right-3 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-90 text-black rounded-full w-10 h-10" aria-label="Next video"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
                         </div>
                     </div>
-                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
-                        <div class="relative w-full" style="aspect-ratio: 16 / 9;">
-                            <iframe class="absolute inset-0 w-full h-full" src="https://www.youtube-nocookie.com/embed/eh5HOEy02cs" title="Dubai work culture explained" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                        </div>
-                        <div class="p-5">
-                            <h4 class="font-bold text-lg">Understanding workplace culture in Dubai</h4>
-                            <p class="mt-2 text-gray-600">An independent overview of office life, professional expectations and workplace culture in Dubai.</p>
-                        </div>
+                    <div class="flex items-center justify-center gap-3 mt-4" aria-label="Choose a video">
+                        <button type="button" class="bright-video-dot rounded-full bg-black" data-go="0" style="width:10px;height:10px" aria-label="Show video 1" aria-pressed="true"></button>
+                        <button type="button" class="bright-video-dot rounded-full bg-gray-400" data-go="1" style="width:10px;height:10px" aria-label="Show video 2" aria-pressed="false"></button>
+                        <button type="button" class="bright-video-dot rounded-full bg-gray-400" data-go="2" style="width:10px;height:10px" aria-label="Show video 3" aria-pressed="false"></button>
+                        <button type="button" class="bright-video-dot rounded-full bg-gray-400" data-go="3" style="width:10px;height:10px" aria-label="Show video 4" aria-pressed="false"></button>
+                        <button type="button" class="bright-video-dot rounded-full bg-gray-400" data-go="4" style="width:10px;height:10px" aria-label="Show video 5" aria-pressed="false"></button>
+                        <button type="button" class="bright-video-dot rounded-full bg-gray-400" data-go="5" style="width:10px;height:10px" aria-label="Show video 6" aria-pressed="false"></button>
+                        <button type="button" class="bright-video-dot rounded-full bg-gray-400" data-go="6" style="width:10px;height:10px" aria-label="Show video 7" aria-pressed="false"></button>
                     </div>
+                    <p class="text-center text-sm text-gray-500 mt-3">7 videos · Slideshow advances automatically</p>
                 </div>
             </div>
         </section>
@@ -2121,5 +2128,75 @@
             console.error('Unhandled Promise Rejection:', e.reason);
         });
     </script>
+
+    <script>
+    (function () {
+        const root = document.getElementById('bright-video-slideshow');
+        if (!root) return;
+        const slides = Array.from(root.querySelectorAll('.bright-video-slide'));
+        const dots = Array.from(document.querySelectorAll('.bright-video-dot'));
+        const soundButton = document.getElementById('bright-video-sound');
+        let current = 0;
+        let timer;
+
+        function showSlide(index) {
+            current = (index + slides.length) % slides.length;
+            slides.forEach((video, i) => {
+                video.style.display = i === current ? 'block' : 'none';
+                video.classList.toggle('is-active', i === current);
+                if (i !== current) {
+                    video.pause();
+                    video.muted = true;
+                    video.controls = false;
+                } else {
+                    video.muted = true;
+                    video.controls = false;
+                    const playAttempt = video.play();
+                    if (playAttempt && playAttempt.catch) playAttempt.catch(() => {});
+                }
+            });
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('bg-black', i === current);
+                dot.classList.toggle('bg-gray-400', i !== current);
+                dot.setAttribute('aria-pressed', i === current ? 'true' : 'false');
+            });
+            soundButton.innerHTML = '<i class="fas fa-volume-up mr-2" aria-hidden="true"></i>Turn sound on';
+            soundButton.setAttribute('aria-label', 'Turn video sound on');
+        }
+
+        function restartTimer() {
+            clearInterval(timer);
+            timer = setInterval(() => showSlide(current + 1), 8000);
+        }
+
+        slides.forEach(video => {
+            video.addEventListener('click', () => {
+                video.muted = false;
+                video.controls = true;
+                video.play().catch(() => {});
+                soundButton.innerHTML = '<i class="fas fa-volume-mute mr-2" aria-hidden="true"></i>Mute video';
+                soundButton.setAttribute('aria-label', 'Mute video');
+            });
+        });
+
+        soundButton.addEventListener('click', () => {
+            const video = slides[current];
+            video.muted = !video.muted;
+            video.controls = true;
+            if (!video.muted) video.play().catch(() => {});
+            soundButton.innerHTML = video.muted
+                ? '<i class="fas fa-volume-up mr-2" aria-hidden="true"></i>Turn sound on'
+                : '<i class="fas fa-volume-mute mr-2" aria-hidden="true"></i>Mute video';
+            soundButton.setAttribute('aria-label', video.muted ? 'Turn video sound on' : 'Mute video');
+        });
+
+        document.getElementById('bright-video-prev').addEventListener('click', () => { showSlide(current - 1); restartTimer(); });
+        document.getElementById('bright-video-next').addEventListener('click', () => { showSlide(current + 1); restartTimer(); });
+        dots.forEach(dot => dot.addEventListener('click', () => { showSlide(Number(dot.dataset.go)); restartTimer(); }));
+        showSlide(0);
+        restartTimer();
+    })();
+    </script>
+
 </body>
 </html>
